@@ -33,7 +33,7 @@ class ConnectionSingleton {
 	private static Connection con;
 
 	public static Connection getConnection() throws SQLException {
-		String url = "jdbc:mysql://127.0.0.1:3307/tiendaVideo";
+		String url = "jdbc:mysql://192.168.1.212:3306/tiendaVideo";
 		String user = "alumno";
 		String password = "alumno";
 		if (con == null || con.isClosed()) {
@@ -163,19 +163,20 @@ public class Videojuego {
 		}
 
 		
-		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(12, 12, 653, 118);
+		table = new JTable(model);
+		JScrollPane scrollPane = new JScrollPane(table);
+		scrollPane.setBounds(26, 12, 215, 112);
 		frame.getContentPane().add(scrollPane);
 		
-		table = new JTable();
-		scrollPane.setViewportView(table);
+		//TABLA 2
 		
-		JScrollPane scrollPane_1 = new JScrollPane();
+		DefaultTableModel model2 = new DefaultTableModel();
+		model2.addColumn("id");
+		
+		table_1 = new JTable(model2);
+		JScrollPane scrollPane_1 = new JScrollPane(table_1);
 		scrollPane_1.setBounds(271, 200, 350, 113);
 		frame.getContentPane().add(scrollPane_1);
-		
-		table_1 = new JTable();
-		scrollPane_1.setViewportView(table_1);
 		
 		JLabel lblId = new JLabel("Id:");
 		lblId.setBounds(12, 139, 60, 17);
@@ -273,7 +274,7 @@ public class Videojuego {
 
 					}
 					
-					//cargarSinStock(model2);
+					cargarSinStock(model2);
 					rs.close();
 					stmt.close();
 				} catch (SQLException ex) {
@@ -297,7 +298,7 @@ public class Videojuego {
 		            }
 
 		            if (!validarFecha(txtFecha.getText())) {
-		                JOptionPane.showMessageDialog(null, "Caducidad incorrecta (ENE27 - DIC29)");
+		                JOptionPane.showMessageDialog(null, "Caducidad incorrecta (ENE24 - DIC26)");
 		                return;
 		            }
 
@@ -328,15 +329,15 @@ public class Videojuego {
 		            ins_pstmt.close();
 
 		            // 4. SIN STOCK
-		            //if (idGenerado != -1) {
-		              //  actualizarSinStock(idGenerado, checkExis.isSelected());
-		            //}
+		            if (idGenerado != -1) {
+		                actualizarSinStock(idGenerado, check.isSelected());
+		            }
 
 		            // 5. UI
 		            btnMostrar.doClick();
-		            //cargarSinStock(model2);
+		            cargarSinStock(model2);
 
-		            JOptionPane.showMessageDialog(null, "Fármaco añadido");
+		            JOptionPane.showMessageDialog(null, "Videojuego añadido");
 
 		        } catch (SQLException ex) {
 		            JOptionPane.showMessageDialog(null, "Error SQL: " + ex.getMessage());
@@ -357,10 +358,10 @@ public class Videojuego {
 					dele_pstmt.executeUpdate();
 					dele_pstmt.close();
 					
-					//cargarSinStock(model2);
+					cargarSinStock(model2);
 					btnMostrar.doClick();
 				} catch (Exception ex) {
-					JOptionPane.showMessageDialog(null, "Selecciona un medicamento válido", "Error", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Selecciona un juego válido", "Error", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -374,7 +375,7 @@ public class Videojuego {
 					if (txtNombre.getText().isEmpty()) {
 						JOptionPane.showMessageDialog(null, "El nombre no puede estar vacío", "Error", JOptionPane.ERROR_MESSAGE);
 					if (!validarFecha(txtFecha.getText())) {
-						JOptionPane.showMessageDialog(null, "Caducidad incorrecta");
+						JOptionPane.showMessageDialog(null, "Fecha incorrecta");
 						return;
 					}
 					
@@ -390,11 +391,11 @@ public class Videojuego {
 						upd_pstmt.executeUpdate();
 						upd_pstmt.close();
 						
-						//actualizarSinStock(
-							//    Integer.parseInt(txtId.getText()),
-							  //  checkExis.isSelected()
-							//);
-						//cargarSinStock(model2);
+						actualizarSinStock(
+							    Integer.parseInt(txtId.getText()),
+							    check.isSelected()
+							);
+						cargarSinStock(model2);
 						btnMostrar.doClick();
 					}
 				} catch (Exception ex) {

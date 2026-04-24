@@ -1,8 +1,8 @@
 CREATE DATABASE  IF NOT EXISTS `tiendaVideo` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `tiendaVideo`;
--- MySQL dump 10.13  Distrib 8.0.36, for Linux (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.45, for Win64 (x86_64)
 --
--- Host: 127.0.0.1    Database: tiendaVideo
+-- Host: 192.168.1.212    Database: tiendaVideo
 -- ------------------------------------------------------
 -- Server version	8.0.45-0ubuntu0.24.04.1
 
@@ -37,6 +37,7 @@ CREATE TABLE `sin_stock` (
 
 LOCK TABLES `sin_stock` WRITE;
 /*!40000 ALTER TABLE `sin_stock` DISABLE KEYS */;
+INSERT INTO `sin_stock` VALUES (3),(5);
 /*!40000 ALTER TABLE `sin_stock` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -55,7 +56,7 @@ CREATE TABLE `videojuegos` (
   `lanzamiento` varchar(45) DEFAULT NULL,
   `disponibilidad` tinyint DEFAULT NULL,
   PRIMARY KEY (`idvideojuegos`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -64,7 +65,7 @@ CREATE TABLE `videojuegos` (
 
 LOCK TABLES `videojuegos` WRITE;
 /*!40000 ALTER TABLE `videojuegos` DISABLE KEYS */;
-INSERT INTO `videojuegos` VALUES (1,'AFF','PC','PEGI 3','ENE25',0),(2,'AFF','PC','PEGI 3','ENE25',0);
+INSERT INTO `videojuegos` VALUES (1,'AFF','PC','PEGI 3','ENE25',0),(2,'AFF','PC','PEGI 3','ENE25',0),(3,'CNBCN','PlayStation','PEGI 7','ENE24',0),(4,'CNBCN','PlayStation','PEGI 7','ENE24',1),(5,'AFF','PC','PEGI 7','ENE25',0);
 /*!40000 ALTER TABLE `videojuegos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -77,4 +78,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-04-23 18:03:00
+-- Dump completed on 2026-04-24  9:48:31
